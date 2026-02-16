@@ -1,0 +1,97 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-16T07:35:01.224Z",
+  "summary": "Frontend implements an authenticated, responsive todo UI with React Query hooks, filtering/counts, and clear-completed confirmation. Backend implements per-caller todo storage and some todo operations behind an authorization mixin, but key backend requirements (stable persistence, full CRUD including incomplete toggle, clear-completed method, and input validation) are not evidenced in the provided diff summary. Diff also adds unrequested user profile and access-control/admin-token infrastructure.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Mark items complete/incomplete (toggle both ways).",
+      "reason": "TodoItemRow only allows marking incomplete -> complete; completed items cannot be toggled back to incomplete (checkbox handler returns early and checkbox is disabled when completed). Backend method shown is completeTodo only (no uncomplete/toggle).",
+      "evidence": [
+        "frontend/src/components/todos/TodoItemRow.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Backend persistence across page reloads and canister upgrades using stable storage (or stable data structures).",
+      "reason": "backend/main.mo shows in-memory Maps (userProfiles, toDosPerUser) with no evidence of stable vars, preupgrade/postupgrade hooks, or stable data structures in the provided snippet.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Backend exposes methods to create, list, update (text and completion status), delete, and clear completed.",
+      "reason": "The backend snippet shows addTodo, getTodos, completeTodo, removeTodo; no clearCompleted method is evidenced, and only 'complete' (not completion status update/toggle) is evidenced. updateTodoText is called from the frontend but not shown in backend snippet (file is truncated), so it cannot be verified from the diff summary alone.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useTodos.ts"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Backend validates inputs (e.g., non-empty text) and returns clear error messages on invalid operations.",
+      "reason": "addTodo in backend/main.mo accepts text without checking for empty/whitespace; the validation shown is only on the frontend hook/input. Clear backend-side validation messages for empty text are not evidenced.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/components/todos/TodoInput.tsx",
+        "frontend/src/hooks/useTodos.ts"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "User profile system (get/save caller profile) and profile setup modal gating first-time users.",
+      "reason": "BuildRequest only specifies per-user todo ownership/auth prompting; it does not request user profiles or a required profile-setup flow.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useUserProfile.ts",
+        "frontend/src/components/auth/ProfileSetupModal.tsx",
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "description": "Custom access-control/admin-token initialization and authorization mixin infrastructure.",
+      "reason": "BuildRequest only requires Internet Identity principal-based ownership; it does not request admin tokens, access-control roles/permissions, or an authorization mixin.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/utils/urlParams.ts"
+      ]
+    },
+    {
+      "description": "Footer attribution link to caffeine.ai with hostname-based UTM parameters.",
+      "reason": "Not requested as part of the To-do List Website requirements.",
+      "evidence": [
+        "frontend/src/App.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.74,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/auth/AuthGate.tsx",
+    "frontend/src/components/auth/LoginButton.tsx",
+    "frontend/src/components/auth/ProfileSetupModal.tsx",
+    "frontend/src/components/todos/TodoInput.tsx",
+    "frontend/src/components/todos/TodoItemRow.tsx",
+    "frontend/src/components/todos/TodoList.tsx",
+    "frontend/src/components/todos/TodoToolbar.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useTodos.ts",
+    "frontend/src/hooks/useUserProfile.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

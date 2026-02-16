@@ -1,0 +1,112 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-responsive-to-do-list-web-ui-that-lets-a-user-add-a-new-to-do-item-view-the-list-of-to-dos-mark-items-complete-incomplete-edit-an-item-s-text-and-delete-items",
+      "featureTitle": "Create a responsive To-do List web UI that lets a user add a new to-do item, view the list of to-dos, mark items complete/incomplete, edit an item’s text, and delete items.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/todos/TodoInput.tsx",
+        "frontend/src/components/todos/TodoItemRow.tsx",
+        "frontend/src/components/todos/TodoList.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-basic-list-utilities-in-the-ui-filter-by-all-active-completed-show-counts-e-g-total-and-active-and-provide-a-clear-completed-action",
+      "featureTitle": "Add basic list utilities in the UI: filter by All / Active / Completed, show counts (e.g., total and active), and provide a 'Clear completed' action.",
+      "files": [
+        "frontend/src/components/todos/TodoList.tsx",
+        "frontend/src/components/todos/TodoToolbar.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-store-to-dos-per-authenticated-user-using-internet-identity-principal-based-ownership-if-the-user-is-not-signed-in-prompt-them-to-sign-in-before-creating-or-modifying-to-dos",
+      "featureTitle": "Store to-dos per authenticated user using Internet Identity (principal-based ownership). If the user is not signed in, prompt them to sign in before creating or modifying to-dos.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/auth/AuthGate.tsx",
+        "frontend/src/components/auth/LoginButton.tsx",
+        "frontend/src/components/auth/ProfileSetupModal.tsx",
+        "frontend/src/hooks/useUserProfile.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-connect-the-frontend-to-the-backend-using-react-query-for-loading-and-mutating-to-dos-including-optimistic-ui-updates-where-safe-and-proper-loading-error-states",
+      "featureTitle": "Connect the frontend to the backend using React Query for loading and mutating to-dos, including optimistic UI updates where safe and proper loading/error states.",
+      "files": [
+        "frontend/src/components/todos/TodoInput.tsx",
+        "frontend/src/components/todos/TodoItemRow.tsx",
+        "frontend/src/components/todos/TodoList.tsx",
+        "frontend/src/hooks/useTodos.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-coherent-visual-theme-for-the-app-colors-typography-spacing-and-component-styling-and-enforce-it-consistently-across-the-ui-do-not-use-a-blue-purple-theme",
+      "featureTitle": "Apply a coherent visual theme for the app (colors, typography, spacing, and component styling) and enforce it consistently across the UI (do not use a blue/purple theme).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

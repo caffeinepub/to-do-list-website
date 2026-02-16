@@ -1,0 +1,134 @@
+{
+  "kind": "build_request",
+  "title": "To-do List Website",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a responsive To-do List web UI that lets a user add a new to-do item, view the list of to-dos, mark items complete/incomplete, edit an item’s text, and delete items.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "create a website To-do lisi"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A user can create a to-do with a text field and submit button (Enter key also submits).",
+        "The to-do list renders immediately after changes without a full page refresh.",
+        "Each item has controls to toggle complete, edit text, and delete.",
+        "Completed items are visually distinct from active items.",
+        "UI is usable on mobile and desktop screen sizes."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Add basic list utilities in the UI: filter by All / Active / Completed, show counts (e.g., total and active), and provide a 'Clear completed' action.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "create a website To-do lisi"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Filter tabs/buttons switch the visible list between All, Active, and Completed.",
+        "Counts update correctly as items are added/edited/toggled/deleted.",
+        "Clear completed removes only completed items after user confirmation or via an undoable action (either is acceptable)."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement backend persistence for to-do items in the single Motoko main actor, including operations to create, list, update (text and completion status), and delete to-dos.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "create a website To-do lisi"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes methods to: create to-do, list to-dos, update to-do, delete to-do, and clear completed.",
+        "To-dos persist across page reloads and canister upgrades using stable storage (or stable data structures).",
+        "Backend validates inputs (e.g., non-empty text) and returns clear error messages on invalid operations."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Store to-dos per authenticated user using Internet Identity (principal-based ownership). If the user is not signed in, prompt them to sign in before creating or modifying to-dos.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "create a website To-do lisi"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A signed-in user only sees and modifies their own to-dos.",
+        "Signed-out users are clearly prompted to sign in to use the app.",
+        "Signing out and signing in as a different identity shows a different to-do list."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Connect the frontend to the backend using React Query for loading and mutating to-dos, including optimistic UI updates where safe and proper loading/error states.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "create a website To-do lisi"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Initial load shows a loading state and then renders to-dos from the backend.",
+        "Mutations (add/edit/toggle/delete/clear completed) update the UI and then sync with backend; failures show an error and restore consistent state.",
+        "Errors are displayed in English with actionable messaging (e.g., 'Failed to save. Please try again.')."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Apply a coherent visual theme for the app (colors, typography, spacing, and component styling) and enforce it consistently across the UI (do not use a blue/purple theme).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "create a website To-do lisi"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The app uses a consistent palette, typography scale, and spacing system.",
+        "Interactive elements have clear hover/focus states and accessible contrast.",
+        "All user-facing text is in English."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must be a single Motoko actor with all logic in the main actor file.",
+    "Do not edit files under frontend/src/components/ui (compose them instead).",
+    "Do not edit immutable frontend hook/entry files listed by the platform (compose around them instead).",
+    "No third-party authentication providers other than Internet Identity.",
+    "No external databases or non-Motoko backend services."
+  ],
+  "nonGoals": [
+    "Adding real-time collaboration or syncing across multiple open clients via WebSockets.",
+    "Adding push notifications, email, SMS, or chat features.",
+    "Adding integrations with external task providers (Google Tasks, Notion, etc.).",
+    "Building a mobile-native app (React Native/Flutter)."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

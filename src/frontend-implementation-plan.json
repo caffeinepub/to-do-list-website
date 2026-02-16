@@ -1,0 +1,149 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "To-do List Website (React + Internet Identity + React Query)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Build a responsive to-do UI with add, list, toggle complete/incomplete, edit text, and delete.",
+      "acceptanceCriteria": [
+        "A user can create a to-do with a text field and submit button (Enter key also submits).",
+        "The to-do list renders immediately after changes without a full page refresh.",
+        "Each item has controls to toggle complete, edit text, and delete.",
+        "Completed items are visually distinct from active items.",
+        "UI is usable on mobile and desktop screen sizes."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the main to-do application UI shell (header + content layout) that renders the to-do list experience and composes the new to-do input, list, and item row components; ensure responsive layout and that completed items are visually distinct."
+        },
+        {
+          "path": "frontend/src/components/todos/TodoInput.tsx",
+          "operation": "create",
+          "description": "Implement the add-to-do input with a text field and explicit submit button, supporting Enter-to-submit and basic client-side validation/disabled states; compose shadcn-ui components (e.g., Input/Button) without editing frontend/src/components/ui. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/todos/TodoList.tsx",
+          "operation": "create",
+          "description": "Render the list of to-dos and wire item-level actions (toggle, edit, delete) through callbacks/mutations; ensure list updates immediately on changes via React Query cache updates."
+        },
+        {
+          "path": "frontend/src/components/todos/TodoItemRow.tsx",
+          "operation": "create",
+          "description": "Create an individual to-do row with controls for complete/incomplete toggle, inline edit (save/cancel), and delete; style completed vs active states and provide accessible focus/hover states; compose shadcn-ui components where appropriate (e.g., Checkbox/Button/Dialog). Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Add UI utilities: filters (All/Active/Completed), counts, and clear completed action.",
+      "acceptanceCriteria": [
+        "Filter tabs/buttons switch the visible list between All, Active, and Completed.",
+        "Counts update correctly as items are added/edited/toggled/deleted.",
+        "Clear completed removes only completed items after user confirmation or via an undoable action (either is acceptable)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/todos/TodoToolbar.tsx",
+          "operation": "create",
+          "description": "Add toolbar UI for filter selection (All/Active/Completed), counts (total/active/completed), and a 'Clear completed' action with confirmation; compose shadcn-ui components (e.g., Tabs/Button/AlertDialog) without editing frontend/src/components/ui. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/todos/TodoList.tsx",
+          "operation": "modify",
+          "description": "Integrate toolbar state (current filter) and compute filtered items + counts from the queried to-do list; wire 'Clear completed' to a mutation that removes completed items while keeping the UI consistent."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Require Internet Identity sign-in before creating or modifying to-dos and keep data scoped per signed-in user; add first-time profile setup UX.",
+      "acceptanceCriteria": [
+        "A signed-in user only sees and modifies their own to-dos.",
+        "Signed-out users are clearly prompted to sign in to use the app.",
+        "Signing out and signing in as a different identity shows a different to-do list."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/auth/LoginButton.tsx",
+          "operation": "create",
+          "description": "Create a Login/Logout button using the existing useInternetIdentity hook; on logout, clear React Query cached data (queryClient.clear()) per the authorization component guidance. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/AuthGate.tsx",
+          "operation": "create",
+          "description": "Add an auth gate that prompts signed-out users to sign in and prevents access to to-do data/actions until authenticated; follow the authorization component guidance to avoid showing any application data to guests. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Implement first-login profile setup (ask for user name) backed by getCallerUserProfile/saveCallerUserProfile and shown only when authenticated and profile is missing, following the authorization component guidance to prevent modal flash. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useUserProfile.ts",
+          "operation": "create",
+          "description": "Create React Query hooks for loading the caller profile and saving it, using the actor from useActor and handling authorization failures with user-friendly English messaging; follow the authorization component guidance for dependency-aware loading flags. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire authentication UI into the app shell: show LoginButton, wrap the to-do app in AuthGate, and render ProfileSetupModal when needed; ensure signing out clears cached user/todo data and signing in as a different identity shows a different list due to actor/query keying."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Use React Query to load/mutate to-dos with optimistic updates, and provide loading/error states.",
+      "acceptanceCriteria": [
+        "Initial load shows a loading state and then renders to-dos from the backend.",
+        "Mutations (add/edit/toggle/delete/clear completed) update the UI and then sync with backend; failures show an error and restore consistent state.",
+        "Errors are displayed in English with actionable messaging (e.g., 'Failed to save. Please try again.')."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useTodos.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for getTodos and mutations for add/updateText/toggleComplete/delete/clearCompleted (clearCompleted can be implemented by batching per-item removals); include optimistic cache updates where safe, rollback on failure, and expose loading/error state in English."
+        },
+        {
+          "path": "frontend/src/components/todos/TodoList.tsx",
+          "operation": "modify",
+          "description": "Use the new useTodos hooks to fetch and render data; show an initial loading state, inline mutation pending states (e.g., disabling inputs/buttons), and actionable English error messages when operations fail."
+        },
+        {
+          "path": "frontend/src/components/todos/TodoInput.tsx",
+          "operation": "modify",
+          "description": "Wire add-to-do mutation, show validation + saving state, and handle failures with an English error message and consistent input/reset behavior."
+        },
+        {
+          "path": "frontend/src/components/todos/TodoItemRow.tsx",
+          "operation": "modify",
+          "description": "Wire edit/toggle/delete mutations with optimistic updates and rollback; ensure failures restore consistent row state and show actionable English messaging."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Apply a coherent non-blue/non-purple visual theme and enforce consistent styling across the UI.",
+      "acceptanceCriteria": [
+        "The app uses a consistent palette, typography scale, and spacing system.",
+        "Interactive elements have clear hover/focus states and accessible contrast.",
+        "All user-facing text is in English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Define the app theme using CSS variables/Tailwind conventions (non-blue/non-purple palette such as neutrals + green/orange accents), typography defaults, and consistent spacing; ensure accessible focus rings and contrast across interactive elements."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Apply consistent layout, typography, and component styling classes across the app (header, panels, buttons, inputs, list items) aligned with the theme; ensure all visible copy is English."
+        }
+      ]
+    }
+  ]
+}

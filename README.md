@@ -1,2 +1,3 @@
-# to-do-list-website
-Exported from Caffeine project: To-do List Website
+## To-do List Website
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

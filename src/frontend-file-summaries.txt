@@ -1,0 +1,14 @@
+{
+  "frontend/src/index.css": "Global styles with warm earth-tone OKLCH color system for light and dark modes, avoiding blue/purple palette.",
+  "frontend/tailwind.config.js": "Tailwind configuration with custom fonts, warm color tokens, varied border radii, and custom animations.",
+  "frontend/src/App.tsx": "Main application component with header, authentication, profile setup modal, todo interface, and footer with attribution.",
+  "frontend/src/hooks/useUserProfile.ts": "React Query hooks for fetching and saving user profiles with proper loading states and error handling.",
+  "frontend/src/hooks/useTodos.ts": "React Query hooks for all todo operations (get, add, complete, update, remove, clear) with optimistic updates and rollback.",
+  "frontend/src/components/auth/LoginButton.tsx": "Login/logout button component using Internet Identity with loading states and query cache clearing on logout.",
+  "frontend/src/components/auth/AuthGate.tsx": "Authentication gate that shows sign-in prompt for unauthenticated users and prevents access to app data.",
+  "frontend/src/components/auth/ProfileSetupModal.tsx": "Modal dialog for first-time profile setup asking for user name with validation and error handling.",
+  "frontend/src/components/todos/TodoInput.tsx": "Input component for adding new todos with Enter-to-submit support and validation.",
+  "frontend/src/components/todos/TodoList.tsx": "Main todo list component with filtering, counts, loading states, and empty states.",
+  "frontend/src/components/todos/TodoItemRow.tsx": "Individual todo row with checkbox, inline editing, delete confirmation, and optimistic updates.",
+  "frontend/src/components/todos/TodoToolbar.tsx": "Toolbar with filter tabs (All/Active/Completed), counts badges, and clear completed action with confirmation."
+}
